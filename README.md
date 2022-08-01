@@ -4,7 +4,9 @@
 > 插件由原来的[@utom](https://github.com/utom)的`Sketch Measure`升级到[jebbs](https://github.com/qjebbs) `Sketch MeaXure`
 > 而我在[jebbs](https://github.com/qjebbs) `Sketch MeaXure`的基础上进行优化升级,感谢🙏两位大佬。
 Sketch MeaXure是使用TypeScript对`Sketch Measure`的重新实现，它使用Sketch JavaScript API。
-## 安装（sketch82以上版本暂不完全兼容）
+## 安装
+### ⚠️sketch82以上版本暂不完全兼容
+### ⚠️macOS Ventura13.0及以上不支持
 
 - [进入下载页面](https://gitee.com/hubzyy/sketch-meaxure/releases)
 - 下载 `sketch-meaxure.sketchplugin.zip`
