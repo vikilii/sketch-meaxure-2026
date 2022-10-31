@@ -6,7 +6,7 @@
 Sketch MeaXure是使用TypeScript对`Sketch Measure`的重新实现，它使用Sketch JavaScript API。
 ## 安装
 ### ⚠️sketch82以上版本暂不完全兼容
-### ⚠️macOS Ventura13.0及以上不支持
+### ⚠️macOS Ventura13.0请下载sketch 94版本～
 
 - [进入下载页面](https://gitee.com/hubzyy/sketch-meaxure/releases)
 - 下载 `sketch-meaxure.sketchplugin.zip`
