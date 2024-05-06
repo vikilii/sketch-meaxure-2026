@@ -1,5 +1,17 @@
 ## 由于GiteePages网站调整的原因，导致 CSS，js资源无法访问（很气愤，突然下线，也不提前通知，还很理直气壮）
-大家不用慌
+大家不用慌，着急的话可以请前端同事帮忙修改一下index.html中的CSS和JS的文件路径即可，CSS和js文件在demo、src目录中。
+
+1、在导出的目录中新建src文件目录
+2、将.css文件和.js文件保存到src文件夹内，注意保持名称不变。
+
+3、用记事本或其他代码编辑器打开index.html文件（修改引入文件路径即可访问）
+4、删掉代码
+<script src="https://hubzyy.gitee.io/sketch-meaxure/src/index.js"></script>
+<link rel="stylesheet" href="https://hubzyy.gitee.io/sketch-meaxure/src/index.css">
+
+5、添加代码
+<script src="./src/index.js"></script>
+<link rel="stylesheet" href="./src/index.css">
 
 # Sketch MeaXure
 
