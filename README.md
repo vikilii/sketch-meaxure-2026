@@ -1,3 +1,6 @@
+## 由于GiteePages网站调整的原因，导致 CSS，js资源无法访问（很气愤，突然下线，也不提前通知，还很理直气壮）
+大家不用慌
+
 # Sketch MeaXure
 
 > 感谢[@utom](https://github.com/utom)、[@jebbs](https://github.com/qjebbs)
