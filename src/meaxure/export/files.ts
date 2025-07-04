@@ -7,24 +7,31 @@ import { sketch } from "../../sketch";
 import { context } from "../common/context";
 import { toJSString } from "../helpers/helper";
 
-export function exportImage(layer: Layer, format: SMExportFormat, path: string, name: string) {
+export function exportImage(layer: Layer, format: SMExportFormat,savePath:string, path: string, name: string) {
     let document = context.sketchObject.document;
-    let slice = MSExportRequest.exportRequestsFromExportableLayer(layer.sketchObject).firstObject();
-    let savePath = [
-        path,
-        "/",
-        format.prefix,
+
+    // Fix for Sketch 2025.1: Use the new export API instead of MSExportRequest
+
+    let fileName = [
         name,
-        format.suffix,
+        format.scale ? `@${format.scale}x` : "",
         ".",
         format.format
     ].join("");
 
-    slice.scale = format.scale;
-    slice.format = format.format;
+    // Create directory if it doesn't exist
+    NSFileManager.defaultManager().createDirectoryAtPath_withIntermediateDirectories_attributes_error(
+        path, true, nil, nil
+    );
 
-    document.saveArtboardOrSlice_toFile(slice, savePath);
-    return savePath;
+    // Use the new sketch.export API for file export
+    sketch.export(layer, {
+        output: savePath+'/'+path,
+        formats: format.format,
+        scales: format.scale.toString(),
+    });
+
+    return encodeURI(path + "/" + fileName);
 }
 
 export function exportImageToBuffer(layer: Layer, format: SMExportFormat): Buffer {

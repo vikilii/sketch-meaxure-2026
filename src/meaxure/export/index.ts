@@ -174,9 +174,7 @@ function getLayerTask(artboard: Artboard, layer: Layer | LayerPlaceholder, data:
 
 function exportArtboardAdvanced(artboard: Artboard, data: ExportData, savePath: string, i: number) {
     // data.artboards[artboardIndex].imagePath = "preview/" + objectID + ".png";
-    data.artboards[i].imagePath = "preview/" + encodeURI(data.artboards[i].slug) + ".png";
-    data.artboards[i].imageIconPath = "preview/icons/" + encodeURI(data.artboards[i].slug) + ".png";
-    exportImage(
+    data.artboards[i].imagePath  = exportImage(
         artboard,
         {
             format: 'png',
@@ -187,16 +185,21 @@ function exportArtboardAdvanced(artboard: Artboard, data: ExportData, savePath: 
             prefix: "",
             suffix: "",
         },
-        savePath + "/preview", data.artboards[i].slug
+        savePath ,
+         "preview/" + data.artboards[i].slug,
+        data.artboards[i].name
     );
-
-    exportImage(artboard, {
+    data.artboards[i].imageIconPath =  exportImage(artboard, {
         format: 'png',
         // scale: 300 / Math.max(data.artboards[i].width, data.artboards[i].height),
         scale: 0.5,
         prefix: "",
         suffix: "",
-    }, savePath + "/preview/icons", data.artboards[i].slug);
+    },
+    savePath,
+     "preview/icons/" + data.artboards[i].slug,
+        data.artboards[i].name
+    );
 
     writeFile({
         content: "<meta http-equiv=\"refresh\" content=\"0;url=../index.html#" + i + "\">",

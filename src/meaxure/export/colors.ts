@@ -7,12 +7,9 @@ import { parseColor } from "../helpers/styles";
 
 export function getDocumentColors(document: Document): SMColorAsset[] {
     let sw = document.swatches;
-    if (sw && sw.length)return sw.map(s => ({
-            name: s.name,
-            color: parseColor(s.color),
-        }));
-        return document.colors.map(swatche => ({
-        name: swatche.name,
-        color: parseColor(swatche.color),
+    if (sw && sw.length) return sw.map((s, index) => ({
+        name: (s as any).name || `Swatch ${index + 1}`,
+        color: parseColor(s.color),
     }));
+    return [];
 }
