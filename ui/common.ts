@@ -26,7 +26,7 @@ export const state: State = <State>{
 
 export var I18N = {};
 export var langs = navigator.language.toLocaleLowerCase();
-export var timestamp = new Date().getTime();
+export var timestamp = ((location.search || '?') + '&_=' + new Date().getTime()).substring(1);
 
 export function localize(str) {
   let  lang = langs === 'zh' ? 'zh-cn' : langs;
