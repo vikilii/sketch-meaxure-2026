@@ -40,6 +40,6 @@
   "author": "utom & jebbs & hubzy <zy.jpeg@gmail.com>",
   "dependencies": {
     "@skpm/path": "^0.1.4",
-    "@types/jquery": "^3.5.13"
+    "@types/jquery": "3.5.13"
   }
 }

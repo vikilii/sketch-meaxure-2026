@@ -114,8 +114,10 @@ function makeBorder(color: string): Border {
 }
 
 function maskSharedStyle(document: Document, name: string, override: any, type: 'text' | 'layer'): SharedStyle {
-    let base: Style = type == 'layer' ? makeBaseLayerStyle() : makeBaseTextStyle();
-    let style = { ...base, ...override } as any;
+    let style: any = type == 'layer' ? makeBaseLayerStyle() : makeBaseTextStyle();
+    Object.keys(override || {}).forEach(key => {
+        style[key] = override[key];
+    });
     let sharedStyle = sketch.SharedStyle.fromStyle({ name: name, document: document, style: style });
     return sharedStyle
 }

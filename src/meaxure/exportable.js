@@ -2,7 +2,19 @@
 import sketch from 'sketch'
 import { localize } from "./common/language";
 
-const SketchVersion = sketch.version.sketch ;
+const SketchVersion = parseFloat(sketch.version.sketch) || 0;
+
+function layerArrayWithLayer(layer) {
+  return SketchVersion >= 84 || typeof MSLayerArray === 'undefined'
+    ? [layer]
+    : MSLayerArray.arrayWithLayer(layer);
+}
+
+function layerArrayWithLayers(layers) {
+  return SketchVersion >= 84 || typeof MSLayerArray === 'undefined'
+    ? layers
+    : MSLayerArray.arrayWithLayers(layers);
+}
 
 export function markAddSlice() {
   sketch.UI.message(localize("请使用快捷键control shift s 💖"))
@@ -21,7 +33,7 @@ export function exportable(context) {
     slice: function (layer, option) {
       const name = layer.name();
       let layers;
-      SketchVersion >= '84' ? layers = [layer] : layers = MSLayerArray.arrayWithLayer(layer);
+      layers = layerArrayWithLayer(layer);
       const group = MSLayerGroup.groupWithLayers(layers);
       group.setName(name);
       const slice = MSSliceLayer.sliceLayerFromLayer(layer);
@@ -67,7 +79,7 @@ export function exportable(context) {
       // create symbol
       if (option.hasOwnProperty('symbol') && option.symbol) {
         let groups;
-        SketchVersion >= '84' ? groups = [layer, slice] : groups = MSLayerArray.arrayWithLayers([layer, slice]);
+        groups = layerArrayWithLayers([layer, slice]);
         if (MSSymbolCreator.canCreateSymbolFromLayers(groups)) {
           MSSymbolCreator.createSymbolFromLayers_withName_onSymbolsPage(groups, name, true);
           group.ungroup();

@@ -1,5 +1,31 @@
 ## Sketch MeaXure
 
+## Sketch MeaXure 2026 兼容修复版
+
+这个分支主要用于让旧版 Sketch MeaXure 在新版 Sketch 中继续可用。
+
+已在 Sketch 2026.2 上验证的修复：
+
+- 修复导出 HTML 后右侧 CSS / Code Template 为空的问题。
+- 修复手动标注功能在 Sketch 2026 中失效或报错的问题。
+- 修复“标注备注”无法生成备注标注的问题。
+- 兼容 Sketch 2026 移除的 `setTextBehaviour` API。
+- 兼容新版 Sketch 中 `MSLayerArray` 不可用导致的切图标注错误。
+- 修复创建共享样式时出现 `undefined is not an object (evaluating 't[e].depends')` 的问题。
+
+> 原项目来自 [hubzyy/sketch-meaxure](https://gitee.com/hubzyy/sketch-meaxure)。这个仓库只是面向 Sketch 2026 的社区兼容修复版，方便仍在使用 Sketch MeaXure 的设计师继续工作。
+
+## 安装 Sketch 2026 修复版
+
+1. 在 GitHub 下载本仓库。
+2. 运行 `npm install` 安装依赖。
+3. 运行 `npm run build` 生成 `sketch-meaxure.sketchplugin`。
+4. 双击生成的 `sketch-meaxure.sketchplugin` 安装，或复制到 Sketch 插件目录。
+
+如果你只想使用插件，不想自己构建，可以在 Releases 中下载打包好的 `.sketchplugin.zip`（如果维护者已发布）。
+
+---
+
 最新版适配2025版本
 
 

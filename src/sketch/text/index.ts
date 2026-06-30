@@ -31,11 +31,19 @@ export function extendText() {
     });
     Object.defineProperty(target, "textBehaviour", {
         get: function () {
-            let val = this.sketchObject.textBehaviour();
-            return TextBehaviour[val];
+            if (typeof this.sketchObject.textBehaviour === 'function') {
+                let val = this.sketchObject.textBehaviour();
+                return TextBehaviour[val];
+            }
+            return TextBehaviour.autoHeight;
         },
         set: function (val: TextBehaviour) {
-            return this.sketchObject.setTextBehaviour(val);
+            if (typeof this.sketchObject.setTextBehaviour === 'function') {
+                return this.sketchObject.setTextBehaviour(val);
+            }
+            // Sketch 2026 removed the native textBehaviour setter. The label can
+            // still be created; sizing is adjusted by the surrounding group.
+            return undefined;
         }
     });
     target.getFragments = function () { return getFragments(this) };

@@ -134,7 +134,63 @@ function getLayerStyles(layer: Layer, layerType: SMType, layerData: LayerData) {
         layerData.letterSpacing = text.style.kerning || 0;
         layerData.lineHeight = text.style.lineHeight;
     }
-    layerData.css = layer.CSSAttributes.filter(attr => !/\/\*/.test(attr));
+    layerData.css = getCSSAttributes(layer, layerData);
+}
+
+function getCSSAttributes(layer: Layer, layerData: LayerData): string[] {
+    let css: string[] = [];
+    try {
+        css = layer.CSSAttributes.filter(attr => !/\/\*/.test(attr));
+    } catch (error) {
+        css = [];
+    }
+    return css && css.length ? css : buildCSSAttributesFallback(layerData);
+}
+
+function buildCSSAttributesFallback(layerData: LayerData): string[] {
+    let css: string[] = [];
+    if (!layerData || !layerData.rect) return css;
+
+    css.push(`width: ${Math.round(layerData.rect.width * 100) / 100}px;`);
+    css.push(`height: ${Math.round(layerData.rect.height * 100) / 100}px;`);
+
+    if (typeof layerData.opacity === 'number' && layerData.opacity < 1) {
+        css.push(`opacity: ${Math.round(layerData.opacity * 1000) / 1000};`);
+    }
+
+    if (layerData.type == SMType.text) {
+        if (layerData.fontFace) css.push(`font-family: ${layerData.fontFace};`);
+        if (typeof layerData.fontSize === 'number') css.push(`font-size: ${layerData.fontSize}px;`);
+        if (layerData.color && layerData.color['css-rgba']) css.push(`color: ${layerData.color['css-rgba']};`);
+        if (layerData.textAlign) css.push(`text-align: ${layerData.textAlign};`);
+        if (typeof layerData.letterSpacing === 'number') css.push(`letter-spacing: ${layerData.letterSpacing}px;`);
+        if (typeof layerData.lineHeight === 'number' && layerData.lineHeight > 0) css.push(`line-height: ${layerData.lineHeight}px;`);
+    }
+
+    if (layerData.fills && layerData.fills.length) {
+        let fill = layerData.fills.find(f => f && String(f.fillType).toLowerCase() == 'color' && f.color && f.color['css-rgba']);
+        if (fill) css.push(`background: ${fill.color['css-rgba']};`);
+    }
+
+    if (layerData.radius && layerData.radius.length) {
+        css.push(`border-radius: ${layerData.radius.join('px ')}px;`);
+    }
+
+    if (layerData.borders && layerData.borders.length) {
+        let border = layerData.borders[layerData.borders.length - 1];
+        if (border && border.color && border.color['css-rgba']) {
+            css.push(`border: ${border.thickness || 1}px solid ${border.color['css-rgba']};`);
+        }
+    }
+
+    if (layerData.shadows && layerData.shadows.length) {
+        let shadows = layerData.shadows
+            .filter(shadow => shadow && shadow.color && shadow.color['css-rgba'])
+            .map(shadow => `${shadow.type == 'Inner' ? 'inset ' : ''}${shadow.offsetX}px ${shadow.offsetY}px ${shadow.blurRadius}px ${shadow.spread}px ${shadow.color['css-rgba']}`);
+        if (shadows.length) css.push(`box-shadow: ${shadows.join(', ')};`);
+    }
+
+    return css;
 }
 function getSMRect(layer: Layer, artboard: Artboard, byInfluence: boolean): SMRect {
     let layerFrame: Rectangle;
