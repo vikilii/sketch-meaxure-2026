@@ -4,9 +4,10 @@
 
 这个分支主要用于让旧版 Sketch MeaXure 在新版 Sketch 中继续可用。
 
-已在 Sketch 2026.2 上验证的修复：
+已在 Sketch 2026.2 上验证，并增加 Sketch 2026.3 导出兼容修复：
 
 - 修复导出 HTML 后右侧 CSS / Code Template 为空的问题。
+- 修复 Sketch 2026.3 移除 `CSSAttributes` 后图层导出报错的问题。
 - 修复手动标注功能在 Sketch 2026 中失效或报错的问题。
 - 修复“标注备注”无法生成备注标注的问题。
 - 兼容 Sketch 2026 移除的 `setTextBehaviour` API。
@@ -38,7 +39,7 @@
 
 ⚠️macOS Ventura13.0请下载sketch 94版本～
 
-- [进入下载页面](https://gitee.com/hubzyy/sketch-meaxure/releases)
+- [进入下载页面](https://github.com/vikilii/sketch-meaxure-2026/releases)
 - 下载 `sketch-meaxure.sketchplugin.zip`
 - 解压缩
 - 双击Sketch-Meaxure.sketchplugin

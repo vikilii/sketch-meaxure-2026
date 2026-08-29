@@ -2,9 +2,12 @@
 <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
     <title>Sketch MeaXure</title>
-    <link>https://gitee.com/hubzyy/sketch-meaxure/raw/master/appcast.xml</link>
+    <link>https://raw.githubusercontent.com/vikilii/sketch-meaxure-2026/master/appcast.xml</link>
     <description>Make it a fun to create spec for developers and teammates</description>
     <language>en</language>
+    <item>
+    <enclosure url="https://github.com/vikilii/sketch-meaxure-2026/releases/download/v2026.3-patched/sketch-meaxure.sketchplugin.zip" sparkle:version="3.5.1"/>
+    </item>
     <item>
     <enclosure url="https://gitee.com/hubzyy/sketch-meaxure/releases/download/v3.5.0/sketch-meaxure.sketchplugin.zip" sparkle:version="3.5.0"/>
     

@@ -1,5 +1,12 @@
 # Release Notes
 
+## Sketch 2026.3 compatibility patch
+
+### Fixed
+
+- Fixed layer export crash after Sketch removed the native `CSSAttributes` selector.
+- Preserved CSS output by falling back to style data when native CSS attributes are unavailable.
+
 ## Sketch 2026 compatibility patch
 
 Tested with Sketch 2026.2.

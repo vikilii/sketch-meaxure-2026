@@ -140,7 +140,10 @@ function getLayerStyles(layer: Layer, layerType: SMType, layerData: LayerData) {
 function getCSSAttributes(layer: Layer, layerData: LayerData): string[] {
     let css: string[] = [];
     try {
-        css = layer.CSSAttributes.filter(attr => !/\/\*/.test(attr));
+        let attributes = layer.CSSAttributes;
+        if (Array.isArray(attributes)) {
+            css = attributes.filter(attr => !/\/\*/.test(attr));
+        }
     } catch (error) {
         css = [];
     }

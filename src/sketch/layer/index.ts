@@ -58,6 +58,11 @@ export function extendLayer() {
     });
     Object.defineProperty(target, "CSSAttributes", {
         get: function () {
+            // Sketch 2026.3 removed the native CSSAttributes selector.
+            // Returning an empty array lets the exporter build CSS from the DOM style.
+            if (!this.sketchObject || typeof this.sketchObject.CSSAttributes !== "function") {
+                return [];
+            }
             let layerCSSAttributes = this.sketchObject.CSSAttributes();
             let css = [];
             for (let i = 0; i < layerCSSAttributes.count(); i++) {

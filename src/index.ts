@@ -49,8 +49,8 @@ export function commandClear(context?) { runAndCatch(clearAllMarks, context); }
 export function commandExport(context?) { runAndCatch(exportSpecification, context); }
 export function commandRenameOldMarkers(context?) { runAndCatch(renameOldMarkers, context); }
 export function commandRunScript(context?) { runAndCatch(runScript, context); }
-export function linkFeedback(context?) { runAndCatch(openURL, context, "https://gitee.com/hubzyy/sketch-meaxure/issues"); }
-export function linkHome(context?) { runAndCatch(openURL, context, "https://gitee.com/hubzyy/sketch-meaxure"); }
+export function linkFeedback(context?) { runAndCatch(openURL, context, "https://github.com/vikilii/sketch-meaxure-2026/issues"); }
+export function linkHome(context?) { runAndCatch(openURL, context, "https://github.com/vikilii/sketch-meaxure-2026"); }
 
 function runAndCatch(fn: Function, context, ...args) {
     try {

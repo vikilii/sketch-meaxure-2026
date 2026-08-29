@@ -1,19 +1,19 @@
 {
   "name": "sketch-meaxure",
   "description": "Make it a fun to create spec for developers and teammates",
-  "version": "3.5.0",
+  "version": "3.5.1",
   "engines": {
     "sketch": ">=2025"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://gitee.com/hubzyy/sketch-meaxure.git"
+    "url": "git+https://github.com/vikilii/sketch-meaxure-2026.git"
   },
   "skpm": {
     "name": "Sketch MeaXure",
     "manifest": "src/manifest.json",
-    "homepage": "https://gitee.com/hubzyy/sketch-meaxure",
-    "appcast": "https://gitee.com/hubzyy/sketch-meaxure/raw/master/appcast.xml",
+    "homepage": "https://github.com/vikilii/sketch-meaxure-2026",
+    "appcast": "https://raw.githubusercontent.com/vikilii/sketch-meaxure-2026/master/appcast.xml",
     "main": "sketch-meaxure.sketchplugin",
     "assets": [
       "resources/**/*"
